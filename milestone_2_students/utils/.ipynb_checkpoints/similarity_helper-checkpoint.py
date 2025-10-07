@@ -67,7 +67,12 @@ class SimilarityHelper:
         # TODO: Add TF-IDF configuration
         return {
             "similarity": {  
-                
+                "custom_tfidf": {
+                "type": "scripted",
+                "script": {
+                  "source": "double tf = Math.sqrt(doc.freq); double idf = Math.log((field.docCount+1.0)/(term.docFreq+1.0)) + 1.0; double norm = 1/Math.sqrt(doc.length); return query.boost * tf * idf * norm;"
+                    }
+                }
             }
         }
 
@@ -85,9 +90,13 @@ class SimilarityHelper:
         # TODO: Add BM25 configuration with right parameters
         return {
             "similarity": {
-                
+                "custom_bm25": {
+                    "type": "BM25",
+                    "k1": k1,
+                    "b": b,
+                    }
+                }
             }
-        }
 
     def get_bm25plus_similarity_config(self, k1: float = 1.2, b: float = 0.75, delta: float = 1.0) -> Dict[str, Any]:
         """
