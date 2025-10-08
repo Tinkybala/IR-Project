@@ -129,9 +129,27 @@ class SimilarityHelper:
             Dictionary with BM25+ similarity configuration
         """
 
-        # TODO add bm25+ configuration
         return {
             "similarity": {
+                "custom_bm25plus": {
+                    "type": "scripted",
+                    "script": {
+                        "source": f"""
+                            double k1 = {k1};
+                            double b = {b};
+                            double delta = {delta};
+
+                            double tf = doc.freq;
+                            double dl = doc.length;
+                            double avgdl = indexStats.avgFieldLength;
+                            double idf = Math.log(1 + (indexStats.docCount - term.docFreq + 0.5) / (term.docFreq + 0.5));
+
+                            double norm = tf * (k1 + 1) / (tf + k1 * (1 - b + b * dl / avgdl));
+                            double score = idf * (norm + delta);
+                            return score;
+                        """
+                    }
+                }
             }
         }
     
