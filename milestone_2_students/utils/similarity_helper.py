@@ -51,28 +51,23 @@ class SimilarityHelper:
             Dictionary with analyzer configuration
         """
         # TODO: Add different preprocessing steps and methods
-        return {
-            "analysis": {
-                "char_filter": {
-                "remove_punctuation": {
-                    "type": "pattern_replace",
-                    "pattern": "[\\p{Punct}]",
-                    "replacement": ""
-                    }
-                },
-                "analyzer": {
-                    "standard_preprocessing": {
-                        "type": "custom",
-                        "tokenizer": "standard",
-                        "char_filter": ["remove_punctuation"],
-                        "filter": [
-                            "lowercase",
-                            "stop"
-                        ]
-                    }
-                }
-                    }
-                }
+        return return {
+        "char_filter": {
+            "remove_punctuation": {
+                "type": "pattern_replace",
+                "pattern": "[\\p{Punct}]",
+                "replacement": ""
+            }
+        },
+        "analyzer": {
+            "standard_preprocessing": {
+                "type": "custom",
+                "tokenizer": "standard",
+                "char_filter": ["remove_punctuation"],
+                "filter": ["lowercase", "stop"]
+            }
+        }
+    }
     
     def get_tfidf_similarity_config(self) -> Dict[str, Any]:
         """
