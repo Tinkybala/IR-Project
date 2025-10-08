@@ -53,6 +53,24 @@ class SimilarityHelper:
         # TODO: Add different preprocessing steps and methods
         return {
             "analysis": {
+                "char_filter": {
+                "remove_punctuation": {
+                    "type": "pattern_replace",
+                    "pattern": "[\\p{Punct}]",
+                    "replacement": ""
+                    }
+                },
+                "analyzer": {
+                    "standard_preprocessing": {
+                        "type": "custom",
+                        "tokenizer": "standard",
+                        "char_filter": ["remove_punctuation"],
+                        "filter": [
+                            "lowercase",
+                            "stop"
+                        ]
+                    }
+                }
                     }
                 }
     
@@ -303,31 +321,37 @@ class SimilarityHelper:
                 "name": "bm25_default",
                 "k1": 1.2,
                 "b": 0.75,
+                "description": "Default setting for BM25 index."
             },
             {
                 "name": "bm25_low_saturation",
                 "k1": 0.5,
                 "b": 0.75,
+                "description": "Repeated terms don't influence the ranking score as much as default."
             },
             {
                 "name": "bm25_high_saturation", 
                 "k1": 2.0,
                 "b": 0.75,
+                "description": "Repeated terms have heavy influence on ranking score of document."
             },
             {
                 "name": "bm25_no_length_norm",
                 "k1": 1.2,
                 "b": 0.0,
+                "description": "No penalty for the length of the document, that could possibly be less precise than a shorter document."
             },
             {
                 "name": "bm25_half_length_norm",
                 "k1": 1.2,
                 "b": 0.5,
+                "description": "50% penalty for longer, possibly more unfocussed documents."
             },
             {
                 "name": "bm25_full_length_norm",
                 "k1": 1.2,
                 "b": 1.0,
+                "description": "100% penalty for longer documents."
             }
         ]
 
